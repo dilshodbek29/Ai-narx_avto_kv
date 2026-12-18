@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NarxAI PRO — jonli bozor bashorati</title>
+<script>try{var t=localStorage.getItem('narx_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<main class="wrap">
+  <header class="topbar">
+    <a class="brand" href="/"><span class="mark">N<small>AI</small></span><span><b>NarxAI</b><em>PRO · LIVE</em></span></a>
+    <div class="top-actions">
+      <span class="live-pill" id="livePill"><i></i><span id="liveText">{{ 'Jonli rejim tayyor' if live_enabled else 'Faqat ML rejimi' }}</span></span>
+      <button class="icon-btn" id="histBtn" title="Tarix" aria-label="Tarix">🕘</button>
+      <button class="icon-btn" id="themeBtn" title="Mavzu" aria-label="Mavzu">🌓</button>
+    </div>
+  </header>
+
+  <section class="hero reveal">
+    <div class="eyebrow"><i></i> ML + REAL-TIME BOZOR</div>
+    <h1>Narxni <span class="grad">hozirgi bozor</span> bilan birga baholang.</h1>
+    <p>Model tarixiy ma’lumotdan o‘rganadi, jonli rejim esa OLX, Avtoelon va Uybor’dagi bugungi e’lonlarni solishtirib, bashoratni real vaqtda tuzatadi.</p>
+  </section>
+
+  <nav class="tabs" id="tabs" aria-label="Baholash turi">
+    <span class="ind" id="tabInd"></span>
+    <button type="button" class="tab active" data-kind="car">🚘 <b>Avtomobil</b></button>
+    <button type="button" class="tab" data-kind="house">🏙️ <b>Kvartira</b></button>
+    <a class="tab" href="#models">📊 <b>Model</b></a>
+  </nav>
+
+  <div class="grid">
+    <form id="form" class="card form-card reveal" novalidate autocomplete="off">
+      <div class="card-head"><div><span class="kicker">MA’LUMOTLAR</span><h2 id="formTitle">Avtomobil parametrlari</h2></div>
+        <label class="switch" title="Jonli bozor ma’lumotlarini qo‘shish"><input type="checkbox" id="liveToggle" {{ 'checked' if live_enabled else 'disabled' }}><span></span><em>Jonli</em></label></div>
+
+      <section id="carFields" class="fields">
+        <div class="field"><label for="brand">Marka</label><select id="brand" name="brand"></select></div>
+        <div class="field"><label for="model_name">Model</label><select id="model_name" name="model_name"></select></div>
+        <div class="field"><label for="year">Yil</label><div class="rng"><input id="year" name="year" type="number" min="1980" max="2027" value="2022" inputmode="numeric"><input type="range" data-for="year" min="1995" max="2026" value="2022"></div></div>
+        <div class="field"><label for="mileage">Yurgan masofa <small>km</small></label><div class="rng"><input id="mileage" name="mileage" type="number" min="0" step="1000" value="50000" inputmode="numeric"><input type="range" data-for="mileage" min="0" max="400000" step="1000" value="50000"></div></div>
+        <div class="field"><label for="engine">Dvigatel <small>litr</small></label><input id="engine" name="engine" type="number" min="0.5" max="10" step="0.1" value="1.5"></div>
+        <div class="field"><label for="region">Joylashuv</label><select id="region" name="region"></select></div>
+        <div class="field full"><label for="transmission">Uzatmalar qutisi</label><select id="transmission" name="transmission" data-chips></select></div>
+        <div class="field full"><label for="body">Kuzov</label><select id="body" name="body" data-chips></select></div>
+        <div class="field full"><label for="paint_status">Bo‘yoq holati</label><select id="paint_status" name="paint_status" data-chips></select></div>
+        <div class="field full"><label for="defect_status">Texnik holati</label><select id="defect_status" name="defect_status" data-chips><option>Kamchiligi yo‘q</option><option>Kamchiligi bor</option></select></div>
+      </section>
+
+      <section id="houseFields" class="fields" hidden>
+        <div class="field"><label for="district">Tuman</label><select id="district" name="district"></select></div>
+        <div class="field"><label for="rooms">Xonalar</label><select id="rooms" name="rooms" data-chips><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+        <div class="field full"><label for="area">Maydon <small>m²</small></label><div class="rng"><input id="area" name="area" type="number" min="15" max="1000" step="0.5" value="75"><input type="range" data-for="area" min="20" max="250" step="1" value="75"></div></div>
+        <div class="field"><label for="floor">Qavat</label><input id="floor" name="floor" type="number" min="1" max="100" value="4"></div>
+        <div class="field"><label for="total_floors">Jami qavat</label><input id="total_floors" name="total_floors" type="number" min="1" max="100" value="9"></div>
+        <div class="field full"><label for="condition">Ta’mir holati</label><select id="condition" name="condition" data-chips><option>Yangi</option><option selected>Yaxshi</option><option>Ta’mirtalab</option></select></div>
+        <div class="field full"><label for="building_type">Bino turi</label><select id="building_type" name="building_type" data-chips><option>Yangi qurilish</option><option>Panel</option><option>G‘isht</option></select></div>
+        <div class="field full"><label for="market">Bozor</label><select id="market" name="market" data-chips><option value="all">Umumiy</option><option value="new">Yangi qurilish</option><option value="secondary">Ikkilamchi</option></select></div>
+        {% if apt_mode != 'individual_listings' %}<div class="note full">ℹ️ ML modeli hozir faqat tuman, xona va maydon bo‘yicha ishlaydi. Qavat va ta’mir jonli e’lonlar orqali emas, balki <code>collect_listings.py</code> bilan yig‘ilgan individual dataset bilan o‘qitilganda hisobga olinadi.</div>{% endif %}
+      </section>
+
+      <div class="form-bottom"><span class="privacy">✦ Ma’lumot faqat hisoblash uchun. <kbd>Ctrl</kbd>+<kbd>Enter</kbd></span>
+        <button class="btn" type="submit" id="submitBtn"><span>Narxni baholash</span><b>→</b></button></div>
+    </form>
+
+    <aside class="card result-card reveal" id="result" aria-live="polite">
+      <div class="empty" id="empty"><div class="orb"></div><h3>Natija shu yerda chiqadi</h3><p>Parametrlarni kiriting va “Narxni baholash” tugmasini bosing. Jonli rejimda natija har 60 soniyada yangilanadi.</p></div>
+    </aside>
+  </div>
+
+  <section class="card models reveal" id="models">
+    <div class="card-head"><div><span class="kicker">MODEL ANALITIKASI</span><h2>Regressiya modellari</h2></div><span class="pill">USD · UZ</span></div>
+    <div class="model-grid">
+      {% for key, label, unit in (('car','AVTOMOBIL · Avtoelon.uz',''),('apartment','KVARTIRA · UyScan (OLX + uybor)','/m²' if apt_mode != 'individual_listings' else '')) %}
+      {% set m = metrics.get(key, {}) %}
+      <article class="mcard"><span class="kicker">{{ label }}</span><h3>{{ m.get('algorithm','Model topilmadi') }}</h3>
+        <p>{{ m.get('rows',0) }} yozuv · ma’lumot sanasi: {{ m.get('data_through','—') }}</p>
+        <div class="metrics"><div><small>R²</small><b>{{ '%.3f'|format(m.get('r2',0)) }}</b></div><div><small>MAE</small><b>${{ '{:,.0f}'.format(m.get('mae',0)) }}{{ unit }}</b></div><div><small>RMSE</small><b>${{ '{:,.0f}'.format(m.get('rmse',0)) }}{{ unit }}</b></div></div></article>
+      {% endfor %}
+    </div>
+    <p class="src">Ko‘rsatkichlar 20% mustaqil test to‘plamida o‘lchanadi. E’lon narxlari bitim narxi emas. Manbalar: <a href="https://avtoelon.uz" target="_blank" rel="noopener">Avtoelon.uz</a>, <a href="https://www.uyscan.uz/uz/malumotlar/" target="_blank" rel="noopener">UyScan</a>, <a href="https://www.olx.uz" target="_blank" rel="noopener">OLX.uz</a>, <a href="https://uybor.uz" target="_blank" rel="noopener">Uybor.uz</a>.</p>
+  </section>
+  <footer><b>NarxAI PRO</b><span>ML + Real-time listings</span><span>© 2026</span></footer>
+</main>
+
+<aside class="drawer" id="drawer" aria-hidden="true"><div class="drawer-head"><b>So‘nggi baholashlar</b><button class="icon-btn" id="drawerClose" aria-label="Yopish">✕</button></div><div id="histList"></div><button class="btn ghost" id="histClear">Tarixni tozalash</button></aside>
+<noscript><p style="text-align:center">Bu sahifa ishlashi uchun JavaScript kerak.</p></noscript>
+<script>window.NARX={options:{{ options|tojson }},aptMode:{{ apt_mode|tojson }},live:{{ live_enabled|tojson }}};</script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: narxai-pro
+    runtime: python
+    buildCommand: pip install -r requirements.txt && python train_models.py
+    startCommand: gunicorn app:app --threads 4 --timeout 60
+    plan: free
+    envVars:
+      - key: LIVE_ENABLED
+        value: "1"
+      - key: LIVE_TTL
+        value: "120"
